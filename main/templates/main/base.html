@@ -1,0 +1,232 @@
+{% load static %}
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <!-- Basics -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+  <!-- Title -->
+  <title>{% block title %}سالن زیبایی هرمین{% endblock %}</title>
+
+  <!-- لینک به فاویکون -->
+  <link rel="icon" href="{% static 'main/img/logo.png' %}" type="image/png">
+
+  <!-- SEO: Description (مهم) -->
+  <meta name="description" content="{% block meta_description %}سالن زیبایی هرمین؛ خدمات تخصصی زیبایی بانوان با تیم حرفه‌ای، محیط لوکس و امکان رزرو سریع. {% endblock %}">
+
+  <!-- Robots -->
+  <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+
+  <!-- Theme color (برای موبایل) -->
+  <meta name="theme-color" content="#0b0b0e">
+
+  <!-- Canonical (خیلی مهم برای سئو) -->
+  <link rel="canonical" href="{% block canonical %}{{ request.build_absolute_uri }}{% endblock %}">
+
+  <!-- Open Graph -->
+  <meta property="og:locale" content="fa_IR">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="سالن زیبایی هرمین">
+  <meta property="og:title" content="{% block og_title %}هرمین | سالن زیبایی بانوان{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}خدمات تخصصی زیبایی بانوان با کیفیت بالا، محیطی آرام و لوکس و تیم حرفه‌ای.{% endblock %}">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:image" content="{% block og_image %}{% static 'main/img/og.jpg' %}{% endblock %}">
+  <meta property="og:image:alt" content="{% block og_image_alt %}سالن زیبایی هرمین{% endblock %}">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{% block tw_title %}هرمین | سالن زیبایی بانوان{% endblock %}">
+  <meta name="twitter:description" content="{% block tw_description %}رزرو سریع و خدمات تخصصی زیبایی بانوان در سالن هرمین.{% endblock %}">
+  <meta name="twitter:image" content="{% block tw_image %}{% static 'main/img/og.jpg' %}{% endblock %}">
+
+  <!-- Preconnect fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&display=swap" rel="stylesheet">
+
+  <!-- Favicons (بهتره داشته باشی) -->
+  <link rel="icon" href="{% static 'main/img/favicon.ico' %}">
+  <link rel="apple-touch-icon" href="{% static 'main/img/apple-touch-icon.png' %}">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="{% static 'main/vendor/bootstrap/bootstrap.rtl.min.css' %}">
+  <link rel="stylesheet" href="{% static 'main/css/theme.css' %}">
+  <link rel="stylesheet" href="{% static 'main/css/vip-gallery.css' %}">
+
+  <!-- Structured Data: LocalBusiness (سئو محلی + ریچ ریزالت) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "سالن زیبایی هرمین",
+    "url": "{{ request.build_absolute_uri|cut:request.get_full_path }}",
+    "image": "{{ request.build_absolute_uri|cut:request.get_full_path }}{% static 'main/img/og.jpg' %}",
+    "telephone": "{% if site_settings and site_settings.phone %}{{ site_settings.phone|cut:' ' }}{% endif %}",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "{% if site_settings and site_settings.address %}{{ site_settings.address }}{% endif %}",
+      "addressCountry": "IR"
+    },
+    "sameAs": [
+      "{% if site_settings and site_settings.instagram %}{{ site_settings.instagram }}{% endif %}"
+    ]
+  }
+  </script>
+
+  {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav class="navbar navbar-expand-lg navbar-dark nav-dark navbar-fixed" id="mainNav">
+  <div class="container nav-shell">
+    <a class="navbar-brand brand-wrap d-flex align-items-center gap-3" href="{% url 'home' %}" aria-label="صفحه اصلی هرمین">
+      {% if site_settings and site_settings.logo %}
+        <img class="site-logo" src="{{ site_settings.logo.url }}" alt="لوگوی سالن زیبایی هرمین" width="48" height="48" loading="eager" decoding="async">
+      {% else %}
+        <img class="site-logo" src="{% static 'main/img/logo.png' %}" alt="لوگوی سالن زیبایی هرمین" width="48" height="48" loading="eager" decoding="async">
+      {% endif %}
+      <span class="d-flex flex-column lh-sm">
+        <span class="brand-title">هرمین</span>
+        <span class="brand-sub">سالن زیبایی</span>
+      </span>
+    </a>
+    <button class="navbar-toggler nav-toggle"
+            type="button"
+            aria-controls="navMain"
+            aria-expanded="false"
+            aria-label="باز کردن منو"
+            data-bs-toggle="collapse"
+            data-bs-target="#navMain">
+      <span class="burger" aria-hidden="true">
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+        <span class="burger-line"></span>
+      </span>
+    </button>
+
+    <div class="collapse navbar-collapse nav-collapse-dark" id="navMain">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0 nav-items-gap">
+        <li class="nav-item">
+          <a class="nav-link navlink {% if request.resolver_match.url_name == 'home' %}is-active{% endif %}"
+             href="{% url 'home' %}">خانه</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link navlink {% if request.resolver_match.url_name == 'services' %}is-active{% endif %}"
+             href="{% url 'services' %}">خدمات</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link navlink {% if request.resolver_match.url_name == 'portfolio' %}is-active{% endif %}"
+             href="{% url 'portfolio' %}">نمونه‌کار</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link navlink {% if request.resolver_match.url_name == 'about' %}is-active{% endif %}"
+             href="{% url 'about' %}">درباره‌ما</a>
+        </li>
+      </ul>
+
+      <div class="d-flex gap-2 mt-3 mt-lg-0 nav-cta nav-cta-space">
+        <a class="btn btn-gold" href="{% url 'contact' %}"> تماس</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="nav-gold-line"></div>
+</nav>
+
+<!-- MAIN -->
+<main class="site-main" id="main">
+  {% block content %}{% endblock %}
+</main>
+
+<!-- FOOTER -->
+<footer class="footer-lux">
+  <div class="container py-5">
+    <div class="row g-4 align-items-start">
+      <div class="col-12 col-lg-5">
+        <div class="d-flex align-items-center gap-3 mb-3">
+          {% if site_settings and site_settings.logo %}
+            <img class="site-logo" src="{{ site_settings.logo.url }}" alt="لوگوی سالن زیبایی هرمین" width="48" height="48" loading="lazy" decoding="async">
+          {% else %}
+            <img class="site-logo" src="{% static 'main/img/logo.png' %}" alt="لوگوی سالن زیبایی هرمین" width="48" height="48" loading="lazy" decoding="async">
+          {% endif %}
+          <div class="lh-sm">
+            <div class="fw-bold footer-title">هرمین</div>
+            <div class="small footer-muted">سالن زیبایی بانوان</div>
+          </div>
+        </div>
+        <p class="footer-text mb-4">
+          خدمات تخصصی زیبایی با کیفیت بالا، محیطی آرام و لوکس، و تیم حرفه‌ای برای تجربه‌ای متفاوت.
+        </p>
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-gold btn-sm" href="{% url 'contact' %}">رزرو / تماس</a>
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <div class="footer-head">دسترسی سریع</div>
+        <ul class="footer-list">
+          <li><a class="footer-link" href="{% url 'home' %}">خانه</a></li>
+          <li><a class="footer-link" href="{% url 'services' %}">خدمات</a></li>
+          <li><a class="footer-link" href="{% url 'portfolio' %}">نمونه‌کار</a></li>
+          <li><a class="footer-link" href="{% url 'about' %}">درباره‌ما</a></li>
+          <li><a class="footer-link" href="{% url 'contact' %}">تماس با ما</a></li>
+        </ul>
+      </div>
+
+      <div class="col-6 col-lg-4">
+        <ul class="footer-list footer-contact">
+          {% if site_settings and site_settings.phone %}
+            <li>
+              <span class="footer-dot" aria-hidden="true"></span>
+              <a class="footer-link" href="tel:{{ site_settings.phone|cut:' ' }}">{{ site_settings.phone }}</a>
+            </li>
+          {% endif %}
+
+          {% if site_settings and site_settings.address %}
+            <li>
+              <span class="footer-dot" aria-hidden="true"></span>
+              <span class="footer-muted">{{ site_settings.address }}</span>
+            </li>
+          {% endif %}
+
+          {% if site_settings and site_settings.instagram %}
+            <li>
+              <span class="footer-dot" aria-hidden="true"></span>
+              <a class="footer-link" href="{{ site_settings.instagram }}" target="_blank" rel="noopener noreferrer">اینستاگرام</a>
+            </li>
+          {% endif %}
+        </ul>
+      </div>
+
+    </div>
+
+    <hr class="footer-line my-4">
+
+    <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center">
+      <div class="small footer-muted">© {% now "Y" %} Harmin Beauty Salon</div>
+    </div>
+  </div>
+</footer>
+
+<!-- VIP MODAL -->
+<div class="vip-modal" id="vipModal" aria-hidden="true">
+  <div class="vip-modal__backdrop" data-vip-close></div>
+  <div class="vip-modal__panel" role="dialog" aria-modal="true" aria-label="نمایش رسانه">
+    <button class="vip-modal__close" type="button" data-vip-close aria-label="بستن">✕</button>
+    <button class="vip-modal__nav vip-modal__nav--prev" type="button" data-vip-prev aria-label="قبلی">‹</button>
+    <button class="vip-modal__nav vip-modal__nav--next" type="button" data-vip-next aria-label="بعدی">›</button>
+    <div class="vip-modal__body" id="vipModalBody"></div>
+    <div class="vip-modal__title" id="vipModalTitle"></div>
+  </div>
+</div>
+
+<!-- JS (بهتر: defer برای سرعت و CLS کمتر) -->
+<script src="{% static 'main/vendor/bootstrap/js/bootstrap.bundle.min.js' %}" defer></script>
+<script src="{% static 'main/js/main.js' %}" defer></script>
+<script src="{% static 'main/js/vip-gallery.js' %}" defer></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+{% extends "main/base.html" %}
+
+{% block title %}نمونه‌کارها | سالن زیبایی هرمین{% endblock %}
+{% block meta_description %}گالری نمونه‌کارهای سالن زیبایی بانوان هرمین در کرمانشاه.{% endblock %}
+
+{% block content %}
+<div class="container lux-bg">
+
+  <section class="hero p-4 p-lg-5 mb-4 reveal">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <div class="kicker mb-3">✨ گالری نمونه‌کارها • عکس و ویدیو • اجرای واقعی</div>
+        <h1 class="h3 section-title mb-2">نمونه‌کارهای سالن زیبایی هرمین</h1>
+        <div class="divider-gold"></div>
+        <div class="text-soft2">
+        این گالری شامل مجموعه‌ای از نمونه‌کارهای واقعی و بی‌نظیر از خدمات تخصصی سالن زیبایی هرمین است.
+
+
+      </div>
+    </div>
+  </section>
+
+  {% for cat, items in grouped.items %}
+    <section class="section p-3 p-md-4 mb-4 reveal">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="h5 m-0 section-title">{{ cat }}</h2>
+        <span class="small text-soft2">{{ items|length }} مورد</span>
+      </div>
+
+      <div class="vip-slider-wrap">
+        <!-- ✅ جهت‌ها برعکس طبق درخواست شما -->
+        <button class="vip-btn vip-btn--right" type="button" aria-label="قبلی">‹</button>
+        <button class="vip-btn vip-btn--left" type="button" aria-label="بعدی">›</button>
+
+        <div class="gallery vip-gallery vip-manual" data-dir="rtl" data-step="1">
+          {% for item in items %}
+            <div class="g-item"
+                 data-type="{{ item.media_type }}"
+                 data-src="{{ item.file.url }}"
+                 data-title="{{ item.title|default:cat }}">
+
+              {% if item.media_type == "video" %}
+                <video class="g-media g-preview" playsinline muted preload="metadata">
+                  <source src="{{ item.file.url }}">
+                </video>
+                <div class="g-badge" aria-hidden="true">▶</div>
+              {% else %}
+                <img class="g-media g-preview" src="{{ item.file.url }}" alt="{{ item.title|default:cat }}">
+              {% endif %}
+
+              <div class="g-cap">{{ item.title|default:cat }}</div>
+              <button class="g-open" type="button" aria-label="باز کردن"></button>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  {% endfor %}
+
+</div>
+
+<!-- Schema Markup for Gallery -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ImageGallery",
+  "name": "نمونه‌کارهای سالن زیبایی هرمین",
+  "url": "{{ request.build_absolute_uri }}",
+  "image": [
+    {% for item in grouped.items %}
+      {% for img in item %}
+        "{{ img.file.url }}"{% if not loop.last %}, {% endif %}
+      {% endfor %}
+    {% endfor %}
+  ]
+}
+</script>
+
+{% endblock %}

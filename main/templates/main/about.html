@@ -1,0 +1,165 @@
+{% extends "main/base.html" %}
+{% load static %}
+
+{% block title %}درباره ما | سالن زیبایی هرمین{% endblock %}
+{% block meta_description %}
+درباره سالن زیبایی بانوان هرمین کرمانشاه؛ شروع فعالیت از ۱۳۹۵ با مدیریت زهرا زارعی، تیم حرفه‌ای ۳۰+ نفره، متریال درجه یک، به‌روز با متدهای دنیا، محیط گرم و صمیمی، خدمات کامل بانوان و تخصص عروس، پذیرش هنرجو و اعطای مدرک معتبر.
+{% endblock %}
+
+{% block extra_head %}
+  <!-- OG / Twitter (برای اشتراک‌گذاری بهتر) -->
+  <meta property="og:title" content="درباره ما | سالن زیبایی بانوان هرمین کرمانشاه">
+  <meta property="og:description" content="شروع فعالیت از ۱۳۹۵ با مدیریت زهرا زارعی، تیم حرفه‌ای ۳۰+ نفره، متریال درجه یک، خدمات کامل بانوان و تخصص عروس، آموزش و اعطای مدرک معتبر.">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:title" content="درباره ما | سالن زیبایی بانوان هرمین کرمانشاه">
+  <meta name="twitter:description" content="سالن زیبایی بانوان هرمین در کرمانشاه؛ تیم حرفه‌ای، محیط لوکس و تخصص عروس + آموزش و مدرک معتبر.">
+
+  <!-- Breadcrumb Schema -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"BreadcrumbList",
+    "itemListElement":[
+      {"@type":"ListItem","position":1,"name":"خانه","item":"{{ request.build_absolute_uri|cut:request.get_full_path }}{% url 'home' %}"},
+      {"@type":"ListItem","position":2,"name":"درباره‌ما","item":"{{ request.build_absolute_uri }}"}
+    ]
+  }
+  </script>
+
+  <!-- AboutPage Schema -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"AboutPage",
+    "name":"درباره سالن زیبایی بانوان هرمین کرمانشاه",
+    "url":"{{ request.build_absolute_uri }}",
+    "inLanguage":"fa-IR",
+    "about":{
+      "@type":"BeautySalon",
+      "name":"سالن زیبایی بانوان هرمین",
+      "address":{
+        "@type":"PostalAddress",
+        "addressLocality":"کرمانشاه",
+        "addressCountry":"IR",
+        "streetAddress":"میدان گلایول (برق)، بلوار ۱۷ شهریور، کوچه پانزدهم (شهید محمد اسماعیل قاضی)، پلاک ۲۴، طبقه ۱"
+      },
+      "geo":{
+        "@type":"GeoCoordinates",
+        "latitude":34.3360550,
+        "longitude":47.0824393
+      },
+      "sameAs":[
+        "https://instagram.com/hermin_beauty"
+      ]
+    }
+  }
+  </script>
+{% endblock %}
+
+{% block content %}
+<div class="container lux-bg">
+
+  <!-- Breadcrumb UI -->
+  <nav aria-label="مسیر صفحه" class="small text-soft2 mt-3">
+    <a href="{% url 'home' %}" class="footer-link">خانه</a>
+    <span aria-hidden="true"> / </span>
+    <span>درباره‌ما</span>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero p-4 p-lg-5 mb-4 reveal">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <div class="kicker mb-3">✨ درباره هرمین • لوکس • دقیق • حرفه‌ای</div>
+
+        <h1 class="h3 section-title mb-2">درباره سالن زیبایی بانوان هرمین کرمانشاه</h1>
+        <div class="divider-gold"></div>
+
+        <p class="text-soft mb-3">
+          <strong>سالن زیبایی بانوان هرمین</strong> در کرمانشاه با مدیریت <strong>زهرا زارعی</strong> از سال <strong>۱۳۹۵</strong>
+          فعالیت خود را آغاز کرده است. هدف ما از ابتدا ارائه‌ی خدمات زیبایی با
+          <strong>کیفیت بالا</strong>، <strong>نتیجه تمیز</strong> و <strong>استاندارد حرفه‌ای</strong> بوده؛
+          به همین دلیل امروز هرمین به‌عنوان یکی از <strong>سالن‌های بزرگ زیبایی در کرمانشاه</strong>
+          و شهرهای غربی شناخته می‌شود.
+        </p>
+
+        <p class="text-soft mb-0">
+          در هرمین، اجرای خدمات فقط انجام یک کار نیست؛ هر خدمت با نگاه تخصصی، توجه به جزئیات،
+          رعایت اصول بهداشتی و استفاده از <strong>متریال درجه یک</strong> انجام می‌شود.
+          ما با <strong>تیم حرفه‌ای ۳۰+ نفره</strong> و به‌روزرسانی مداوم با <strong>متدهای روز</strong>,
+          تلاش می‌کنیم تجربه‌ای لوکس، مطمئن و رضایت‌بخش برای بانوان فراهم کنیم.
+        </p>
+
+        <!-- ویدیو معرفی سالن زیبایی -->
+        <div class="mt-4">
+          <video width="100%" controls>
+            <source src="{% static 'main/video/video19-ezgif.com-rotate-video.mp4' %}" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+      </div>
+
+      <div class="col-lg-4">
+        <aside class="card-lux p-4 reveal" aria-label="اطلاعات سریع">
+          <div class="fw-bold mb-2">اطلاعات سریع</div>
+
+          <div class="row g-2">
+            <div class="col-12">
+              <div class="card-mini p-3">
+                <div class="fw-bold">شروع فعالیت</div>
+                <div class="small text-soft2">از سال ۱۳۹۵</div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="card-mini p-3">
+                <div class="fw-bold">مدیریت</div>
+                <div class="small text-soft2">زهرا زارعی</div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="card-mini p-3">
+                <div class="fw-bold">تیم حرفه‌ای</div>
+                <div class="small text-soft2">حداقل ۳۰ نفر پرسنل</div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="card-mini p-3">
+                <div class="fw-bold">⏰ ساعات کاری</div>
+                <div class="text-soft2 small">
+                  همه‌روزه، از ساعت ۷ صبح تا ۷ شب (حتی روزهای تعطیل)
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 small text-soft2">
+            در هرمین قبل از خدمات، در صورت نیاز مشاوره کوتاه انجام می‌شود تا انتخاب دقیق‌تری داشته باشید.
+          </div>
+        </aside>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- رویدادها -->
+  <section class="section p-3 p-md-4 mb-4 reveal" aria-label="رویدادها">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h5 m-0 section-title">رویدادهای هرمین</h2>
+      <span class="small text-soft2">ویدیوهای آخرین رویدادها</span>
+    </div>
+
+    <!-- ویدیو رویداد اول -->
+    <div class="mt-4">
+      <video width="100%" controls>
+        <source src="{% static 'main/video/video18-ezgif.com-rotate-video.mp4' %}" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </section>
+</div>
+{% endblock %}

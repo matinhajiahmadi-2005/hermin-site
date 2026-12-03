@@ -1,0 +1,236 @@
+{% extends "main/base.html" %}
+
+{% block title %}خدمات  | سالن زیبایی هرمین{% endblock %}
+{% block meta_description %}
+خدمات سالن زیبایی بانوان هرمین در کرمانشاه: میکاپ و گریم عروس و مجلسی، شینیون و براشینگ، رنگ و لایت، کراتین و احیای مو، فیشیال و پاکسازی پوست، اصلاح صورت و خدمات ابرو؛ با اجرای تمیز، متریال باکیفیت و استاندارد حرفه‌ای.
+{% endblock %}
+
+{# برای OG/Twitter و Canonical اختصاصی همین صفحه #}
+{% block extra_head %}
+  <meta property="og:title" content="خدمات سالن زیبایی بانوان هرمین | کرمانشاه">
+  <meta property="og:description" content="میکاپ و گریم، شینیون و براشینگ، رنگ و لایت، کراتین و احیا، فیشیال و پاکسازی، اصلاح و ابرو در کرمانشاه با اجرای استاندارد و تمیز.">
+  <meta property="og:url" content="{{ request.build_absolute_uri }}">
+  <meta property="og:type" content="website">
+
+  <meta name="twitter:title" content="خدمات سالن زیبایی بانوان هرمین | کرمانشاه">
+  <meta name="twitter:description" content="خدمات کامل زیبایی بانوان در کرمانشاه با اجرای دقیق، متریال باکیفیت و نتیجه تمیز و ماندگار.">
+
+  {# Breadcrumb Schema (به سئو کمک جدی می‌کند) #}
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"BreadcrumbList",
+    "itemListElement":[
+      {"@type":"ListItem","position":1,"name":"خانه","item":"{{ request.build_absolute_uri|cut:request.get_full_path }}{% url 'home' %}"},
+      {"@type":"ListItem","position":2,"name":"خدمات","item":"{{ request.build_absolute_uri }}"}
+    ]
+  }
+  </script>
+
+  {# FAQ Schema (ریچ ریزالت) #}
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"FAQPage",
+    "mainEntity":[
+      {
+        "@type":"Question",
+        "name":"برای مراسم، میکاپ نچرال بهتر است یا گریم؟",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"اگر دنبال نتیجه طبیعی و سبک هستید میکاپ نچرال مناسب‌تر است؛ برای پوشانندگی بیشتر و ماندگاری بالاتر (خصوصاً در عکس و فیلم) گریم انتخاب بهتری است. در هرمین سبک اجرا با فرم چهره و نوع مراسم هماهنگ می‌شود."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"رنگ و لایت بدون آسیب هم امکان‌پذیر است؟",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"بله؛ با انتخاب تناژ درست، ترکیب مواد استاندارد و رعایت اصول مراقبت (مثل پلکس/ماسک‌های مناسب) می‌توان نتیجه درخشان‌تری گرفت و آسیب را به حداقل رساند. ارزیابی سلامت مو قبل از شروع مهم است."
+        }
+      },
+      {
+        "@type":"Question",
+        "name":"کراتین و احیا برای چه موهایی مناسب است؟",
+        "acceptedAnswer":{
+          "@type":"Answer",
+          "text":"برای موهای خشک، وز، رنگ‌شده و آسیب‌دیده مناسب است و به کاهش وز، افزایش نرمی و حالت‌پذیری کمک می‌کند. انتخاب نوع احیا بسته به جنس مو و میزان آسیب انجام می‌شود."
+        }
+      }
+    ]
+  }
+  </script>
+{% endblock %}
+
+{% block content %}
+<div class="container lux-bg">
+
+  <!-- Breadcrumb UI (کوچک ولی حرفه‌ای) -->
+  <nav aria-label="مسیر صفحه" class="small text-soft2 mt-3">
+    <a href="{% url 'home' %}" class="footer-link">خانه</a>
+    <span aria-hidden="true"> / </span>
+    <span>خدمات</span>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero p-4 p-lg-5 mb-4 reveal">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-8">
+        <div class="kicker mb-3">✨ خدمات کامل زیبایی بانوان • اجرای دقیق • نتیجه تمیز و ماندگار</div>
+
+        <h1 class="h3 section-title mb-2">خدمات سالن زیبایی بانوان هرمین در کرمانشاه</h1>
+        <div class="divider-gold"></div>
+
+        <p class="text-soft mb-3">
+          در هرمین، هر سرویس با تمرکز بر <strong>جزئیات اجرا</strong>، <strong>انتخاب درست متریال</strong> و
+          <strong>هماهنگی با چهره و سلیقه شما</strong> انجام می‌شود تا خروجی نهایی، طبیعی، مرتب و قابل‌اعتماد باشد.
+        </p>
+
+        <p class="text-soft mb-0">
+          خدمات به‌صورت دسته‌بندی‌شده ارائه شده‌اند؛ از <strong>میکاپ و گریم</strong> تا
+          <strong>خدمات مو</strong> (شینیون، براشینگ، رنگ و لایت، کراتین و احیا)،
+          <strong>مراقبت پوست</strong> و <strong>اصلاح و ابرو</strong>.
+        </p>
+
+        <div class="mt-3 small text-soft2">
+          برای دیدن نمونه اجراها می‌توانید به
+          <a class="footer-link" href="{% url 'portfolio' %}">صفحه نمونه‌کار</a>
+          سر بزنید.
+        </div>
+      </div>
+
+      <!-- GUIDE CARD -->
+      <div class="col-lg-4">
+        <aside class="card-lux p-4 reveal" aria-label="راهنمای انتخاب خدمات">
+          <div class="fw-bold mb-2">راهنمای انتخاب خدمات</div>
+
+          <div class="text-soft2 small">
+            برای انتخاب بهتر، به هدف خود فکر کنید:
+            <strong>تغییر استایل</strong> (مثل رنگ و لایت یا شینیون) یا <strong>مراقبت و ترمیم</strong>
+            (مثل کراتین و احیا یا فیشیال).
+          </div>
+
+          <div class="mt-3">
+            <div class="card-mini p-3">
+              <div class="fw-bold mb-1">استاندارد اجرا در هرمین</div>
+              <div class="text-soft2 small">
+                توجه به جزئیات • انتخاب سبک مناسب • خروجی طبیعی و مرتب
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <a class="btn btn-gold w-100" href="{% url 'contact' %}">رزرو / مشاوره</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES GRID -->
+  <section class="section p-3 p-md-4 mb-4 reveal" aria-label="دسته‌بندی خدمات">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h5 m-0 section-title">دسته‌بندی خدمات زیبایی بانوان</h2>
+      <span class="small text-soft2">شرح کوتاه، دقیق و کاربردی</span>
+    </div>
+
+    <div class="row g-3">
+
+      <div class="col-md-6 col-lg-4">
+        <article class="card-mini p-3 h-100">
+          <h3 class="fw-bold mb-1 h6">💄 میکاپ و گریم</h3>
+          <p class="text-soft2 small mb-0">
+            از میکاپ نچرال تا گریم حرفه‌ای متناسب با فرم چهره؛ با خروجی یکدست، فیکس و ماندگار، مناسب عکس و فیلم.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="card-mini p-3 h-100">
+          <h3 class="fw-bold mb-1 h6">💇‍♀️ شینیون و براشینگ</h3>
+          <p class="text-soft2 small mb-0">
+            شینیون کلاسیک و مدرن، مدل‌های باز و نیمه‌باز و براشینگ دقیق؛ هماهنگ با فرم صورت، لباس و نوع مراسم.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="card-mini p-3 h-100">
+          <h3 class="fw-bold mb-1 h6">🎨 رنگ و لایت</h3>
+          <p class="text-soft2 small mb-0">
+            رنگ، مش، آمبره، بالیاژ و هایلایت با انتخاب تناژ درست؛ با رعایت سلامت مو و ترکیب رنگ استاندارد.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="card-mini p-3 h-100">
+          <h3 class="fw-bold mb-1 h6">✨ کراتین و احیا مو</h3>
+          <p class="text-soft2 small mb-0">
+            احیا و آبرسانی، کاهش وز و افزایش نرمی و حالت‌پذیری مو؛ مناسب موهای خشک، آسیب‌دیده یا رنگ‌شده.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="card-mini p-3 h-100">
+          <h3 class="fw-bold mb-1 h6">🧖‍♀️ پاکسازی و فیشیال پوست</h3>
+          <p class="text-soft2 small mb-0">
+            پاکسازی و فیشیال برای شفافیت، آبرسانی و مراقبت هدفمند؛ آماده‌سازی بهتر پوست قبل از میکاپ.
+          </p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="card-mini p-3 h-100">
+          <h3 class="fw-bold mb-1 h6">🪞 اصلاح و خدمات ابرو</h3>
+          <p class="text-soft2 small mb-0">
+            اصلاح صورت و مرتب‌سازی ابرو با دقت بالا؛ برای چهره‌ای تمیز، طبیعی و هماهنگ با فرم صورت.
+          </p>
+        </article>
+      </div>
+
+    </div>
+
+    <div class="mt-3 text-soft2 small">
+      هر سرویس در هرمین با هدف رسیدن به نتیجه‌ی <strong>مرتب، طبیعی و استاندارد</strong> انجام می‌شود.
+      برای هماهنگی زمان و دریافت راهنمایی، از
+      <a class="footer-link" href="{% url 'contact' %}">صفحه تماس</a>
+      استفاده کنید.
+    </div>
+  </section>
+
+  <!-- FAQ (هم UX هم SEO) -->
+  <section class="section p-3 p-md-4 mb-5 reveal" aria-label="سوالات پرتکرار">
+    <h2 class="h5 section-title mb-3">سوالات پرتکرار درباره خدمات هرمین</h2>
+
+    <div class="card-mini p-3 mb-2">
+      <details>
+        <summary class="fw-bold">برای مراسم، میکاپ نچرال بهتر است یا گریم؟</summary>
+        <div class="text-soft2 small mt-2">
+          اگر نتیجه سبک و طبیعی می‌خواهید، میکاپ نچرال گزینه خوبی است. برای پوشانندگی بیشتر و ماندگاری بالاتر (خصوصاً در عکس و فیلم)، گریم انتخاب مناسب‌تری است.
+        </div>
+      </details>
+    </div>
+
+    <div class="card-mini p-3 mb-2">
+      <details>
+        <summary class="fw-bold">رنگ و لایت بدون آسیب هم امکان‌پذیر است؟</summary>
+        <div class="text-soft2 small mt-2">
+          بله؛ با انتخاب تناژ درست، مواد استاندارد و رعایت مراقبت‌های لازم می‌توان آسیب را به حداقل رساند. بررسی سلامت مو قبل از شروع کار مهم است.
+        </div>
+      </details>
+    </div>
+
+    <div class="card-mini p-3">
+      <details>
+        <summary class="fw-bold">کراتین و احیا برای چه موهایی مناسب است؟</summary>
+        <div class="text-soft2 small mt-2">
+          برای موهای خشک، وز، رنگ‌شده و آسیب‌دیده مناسب است و به نرمی و حالت‌پذیری کمک می‌کند. نوع احیا بسته به جنس مو انتخاب می‌شود.
+        </div>
+      </details>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

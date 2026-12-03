@@ -1,0 +1,265 @@
+{% extends "main/base.html" %}
+
+{% block title %}خانه | سالن زیبایی هرمین{% endblock %}
+
+{% block meta_description %}
+سالن زیبایی بانوان هرمین در کرمانشاه (مدیریت زهرا زارعی، از ۱۳۹۵): خدمات تخصصی میکاپ و گریم، رنگ و لایت، شینیون، ناخن و مراقبت پوست با تیم حرفه‌ای، متریال باکیفیت و امکان رزرو نوبت و مشاوره.
+{% endblock %}
+
+{% block extra_head %}
+{# اسلایدر با استایل/JS خودش کنترل می‌شود #}
+{% endblock %}
+
+{% block content %}
+<div class="container lux-bg">
+
+  <!-- HERO -->
+  <section class="hero p-4 p-lg-5 mb-4 reveal">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+
+        <div class="kicker mb-3">✨ لوکس • به‌روز • دقیق • حرفه‌ای</div>
+
+        <h1 class="display-6 fw-bold mb-2">
+          سالن زیبایی هرمین
+        </h1>
+        <div class="divider-gold"></div>
+
+        <p class="fs-5 mb-3 text-soft">
+          <strong>سالن زیبایی بانوان هرمین</strong> با مدیریت <strong>زهرا زارعی</strong> از سال <strong>۱۳۹۵</strong> فعالیت خود را آغاز کرده است.
+          در هرمین، هر خدمت با تمرکز روی <strong>کیفیت اجرا، هماهنگی با چهره و ماندگاری</strong> انجام می‌شود؛
+          از انتخاب متریال تا ظرافت نهایی.
+        </p>
+
+        <p class="fs-6 mb-4 text-soft">
+          مجموعه‌ی ما یک مرکز کامل زیبایی بانوان است: <strong>میکاپ و گریم</strong>، <strong>خدمات مو (رنگ، لایت، شینیون)</strong>،
+          <strong>ناخن</strong>، <strong>پاکسازی و مراقبت پوست</strong> و خدمات تکمیلی.
+          قبل از انجام خدمات تخصصی، در صورت نیاز <strong>مشاوره کوتاه</strong> ارائه می‌شود تا بهترین انتخاب متناسب با سلیقه و شرایط شما انجام شود.
+        </p>
+
+        <div class="d-flex flex-wrap gap-2">
+          <a class="btn btn-gold" href="{% url 'portfolio' %}">گالری نمونه‌کارها</a>
+          <a class="btn btn-gold" href="{% url 'contact' %}">رزرو نوبت و مشاوره</a>
+        </div>
+
+        <div class="mt-3 small text-soft2">
+          همه‌روزه حتی تعطیلات • تیم پرسنلی حرفه‌ای • خدمات کامل زیبایی • آموزش تخصصی + اعطای مدرک
+        </div>
+
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card-lux p-4 reveal">
+          <div class="d-flex align-items-center justify-content-between mb-2">
+            <div class="fw-bold">چرا هرمین انتخاب مطمئن بانوان است؟</div>
+            <span style="color: var(--gold); font-weight:900;">VIP</span>
+          </div>
+
+          <div class="row g-2">
+            <div class="col-12">
+              <div class="card-mini p-3">
+                <div class="fw-bold">مرکز کامل خدمات زیبایی</div>
+                <div class="small text-soft2">
+                  خدمات یکپارچه با استاندارد حرفه‌ای؛ از جزئیات ظریف تا نتیجه نهاییِ تمیز و دقیق.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="card-mini p-3">
+                <div class="fw-bold">تیم پرسنلی آموزش‌دیده</div>
+                <div class="small text-soft2">
+                  هماهنگی تیمی برای ارائه خدمات منظم‌تر، سریع‌تر و با کیفیت ثابت در تمام مراحل.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="card-mini p-3">
+                <div class="fw-bold">متدهای به‌روز + متریال باکیفیت</div>
+                <div class="small text-soft2">
+                  اجرای ترندها با حفظ سلامت مو و پوست، و انتخاب متریال متناسب با نیاز هر مراجعه‌کننده.
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12">
+              <div class="card-mini p-3">
+                <div class="fw-bold">آموزش تخصصی و مسیر حرفه‌ای</div>
+                <div class="small text-soft2">
+                  پذیرش هنرجو در طول سال و ارائه گواهی پایان دوره مطابق با سرفصل‌های آموزشی مجموعه.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 small text-soft2">
+            فضای سالن <strong>آرام و صمیمی</strong> است و هدف ما این است که شما، هم از روند کار و هم از نتیجه نهایی <strong>رضایت واقعی</strong> داشته باشید.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- MINI PORTFOLIO PREVIEW -->
+  <section class="mb-4 reveal">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h4 m-0 section-title">نمونه‌کارهای منتخب</h2>
+      <a class="text-decoration-none" href="{% url 'portfolio' %}"
+         style="color: var(--gold); font-weight:950;">مشاهده همه →</a>
+    </div>
+
+    <div class="vip-slider-wrap">
+      <div class="vip-slider-actions" aria-label="کنترل اسلایدر">
+        <button class="vip-btn" type="button" data-vip-slide="prev" aria-label="قبلی" aria-controls="homeVipGallery">‹</button>
+        <button class="vip-btn" type="button" data-vip-slide="next" aria-label="بعدی" aria-controls="homeVipGallery">›</button>
+      </div>
+
+      <div class="gallery vip-gallery vip-manual"
+           id="homeVipGallery"
+           data-loop="0"
+           data-dir="rtl"
+           data-step="1">
+
+        {% for item in portfolio_items %}
+          <article class="g-item"
+                   data-type="{{ item.media_type }}"
+                   data-src="{{ item.file.url }}"
+                   data-title="{% if item.title %}{{ item.title }}{% else %}نمونه‌کار هرمین{% endif %}">
+
+            <div class="g-frame">
+              {% if item.media_type == "video" %}
+                <video class="g-media g-preview" playsinline muted preload="metadata">
+                  <source src="{{ item.file.url }}">
+                </video>
+                <span class="g-badge" aria-hidden="true">▶</span>
+              {% else %}
+                <img class="g-media g-preview"
+                     src="{{ item.file.url }}"
+                     alt="{% if item.title %}{{ item.title }}{% else %}نمونه‌کار سالن زیبایی بانوان هرمین{% endif %}">
+              {% endif %}
+
+              <button class="g-open" type="button" aria-label="باز کردن"></button>
+            </div>
+
+            <div class="g-cap">
+              {% if item.title %}{{ item.title }}{% else %}نمونه‌کار هرمین{% endif %}
+            </div>
+          </article>
+        {% empty %}
+          {% for _ in "123456" %}
+            <article class="g-item" data-type="image" data-src="https://via.placeholder.com/900x1600" data-title="نمونه‌کار هرمین">
+              <div class="g-frame">
+                <img class="g-media g-preview" src="https://via.placeholder.com/900x1600" alt="نمونه‌کار هرمین">
+                <button class="g-open" type="button" aria-label="باز کردن"></button>
+              </div>
+              <div class="g-cap">نمونه‌کار</div>
+            </article>
+          {% endfor %}
+        {% endfor %}
+
+      </div>
+    </div>
+
+    <div class="mt-3 small text-soft2">
+      اینجا بخشی از جدیدترین نمونه‌کارهای ثبت‌شده را می‌بینید. برای مشاهده کامل، وارد صفحه <strong>گالری نمونه‌کارها</strong> شوید.
+    </div>
+  </section>
+
+  <!-- INFO STRIP -->
+  <section class="section p-3 p-md-4 mb-4 reveal">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h5 m-0 section-title">اطلاعات سالن هرمین</h2>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-lg-6">
+        <div class="card-mini p-3 h-100">
+          <div class="fw-bold mb-1">📍 آدرس</div>
+          <div class="text-soft2">
+            شهر کرمانشاه، بخش مرکزی، میدان گلایول (برق)، بلوار ۱۷ شهریور،
+            کوچه پانزدهم (شهید محمد اسماعیل قاضی)، پلاک ۲۴، طبقه ۱
+          </div>
+          <div class="small text-soft2 mt-2">
+            دسترسی آسان • فضای اختصاصی بانوان • مناسب خدمات تخصصی و VIP
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+  <div class="card-mini p-3 h-100">
+    <div class="fw-bold mb-1">⏰ ساعات کاری</div>
+    <div class="text-soft2 small">
+      همه‌روزه، از ساعت ۷ صبح تا ۷ شب (حتی روزهای تعطیل)
+    </div>
+    <div class="small text-soft2 mt-2">
+      برای خدمات زمان‌بر (مانند رنگ و لایت، شینیون و خدمات عروس) بهتر است از قبل نوبت رزرو شود.
+    </div>
+  </div>
+</div>
+
+
+      <div class="col-lg-3 col-md-6">
+        <div class="card-mini p-3 h-100">
+          <div class="fw-bold mb-1">👩‍🎓 تیم و آموزش</div>
+          <div class="text-soft2">تیم حرفه‌ای • پذیرش هنرجو • ارائه گواهی پایان دوره</div>
+          <div class="small text-soft2 mt-2">
+            دوره‌ها به‌صورت مرحله‌ای برگزار می‌شوند تا هنرجو هم مهارت عملی و هم اصول بهداشت و متریال را یاد بگیرد.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE STRIP -->
+  <section class="section p-3 p-md-4 mb-4 reveal">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h2 class="h5 m-0 section-title">خدمات تخصصی هرمین</h2>
+    </div>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="card-mini p-3 h-100">
+          <div class="fw-bold">میکاپ و گریم (عروس و مجلسی)</div>
+          <div class="small text-soft2">
+            میکاپ تمیز و حرفه‌ای، گریم متناسب با فرم چهره، از سبک‌های نچرال تا گلام؛ با فیکس و ماندگاری بالا.
+          </div>
+          <div class="small text-soft2 mt-2">
+            مناسب: عروس • عقد • نامزدی • مهمانی و مراسم
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card-mini p-3 h-100">
+          <div class="fw-bold">مو (شینیون، براشینگ، رنگ و لایت)</div>
+          <div class="small text-soft2">
+            شینیون‌های ترند و ماندگار، براشینگ دقیق، رنگ و لایت با متریال باکیفیت و رعایت سلامت مو.
+          </div>
+          <div class="small text-soft2 mt-2">
+            سبک‌ها: اروپایی • کلاسیک • باز/نیمه‌باز • حجمی
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card-mini p-3 h-100">
+          <div class="fw-bold">مراقبت پوست + خدمات تکمیلی</div>
+          <div class="small text-soft2">
+            پاکسازی و روتین‌های مراقبتی، آماده‌سازی قبل از میکاپ و خدمات تکمیلی برای چهره‌ای شاداب‌تر و نتیجه بهتر.
+          </div>
+          <div class="small text-soft2 mt-2">
+            انتخاب درست متریال + اجرای دقیق = نتیجه‌ی قابل‌اعتماد
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-3 small text-soft2">
+      اگر دوست دارید دقیق‌تر راهنمایی شوید، کافی است برای <strong>مشاوره کوتاه</strong> و <strong>رزرو نوبت</strong> با ما در تماس باشید.
+    </div>
+  </section>
+
+</div>
+{% endblock %}
